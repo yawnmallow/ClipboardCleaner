@@ -18,7 +18,7 @@
 
 ## Download & Installation
 
-1. [Download the macOS ZIP](https://github.com/Ryukanchi/ClipboardCleaner/releases/download/v1.0.1/ClipboardCleaner-v1.0.1-macOS-unnotarized.zip) and unzip it. It contains **ClipboardCleaner.app** and **LICENSE**.
+1. [Download the macOS ZIP](https://github.com/yawnmallow/ClipboardCleaner/releases/download/v1.0.1/ClipboardCleaner-v1.0.1-macOS-unnotarized.zip) and unzip it. It contains **ClipboardCleaner.app** and **LICENSE**.
 2. Move **ClipboardCleaner.app** to **Applications**, then open it.
 
 **This build is ad hoc signed, without Apple Developer ID signing or notarization. macOS may block it.** If you trust the source and choose to proceed, follow [Apple's official instructions](https://support.apple.com/en-us/102445) for an app-specific exception in **System Settings → Privacy & Security → Open Anyway**. Keep system security protections enabled.
@@ -45,7 +45,7 @@ The universal, ad hoc signed app is at `build/release/Build/Products/Release/Cli
 
 ## Continuous integration
 
-[![macOS build](https://github.com/Ryukanchi/ClipboardCleaner/actions/workflows/macos-build.yml/badge.svg?branch=main)](https://github.com/Ryukanchi/ClipboardCleaner/actions/workflows/macos-build.yml)
+[![macOS build](https://github.com/yawnmallow/ClipboardCleaner/actions/workflows/macos-build.yml/badge.svg?branch=main)](https://github.com/yawnmallow/ClipboardCleaner/actions/workflows/macos-build.yml)
 
 GitHub Actions builds the universal Release app on `macos-15` with Xcode 26.3 for pushes and pull requests to `main`. It checks the expected version/build, macOS deployment target, both binary architectures and their minimum OS, strict ad hoc signature, Hardened Runtime, App Sandbox, and `LSUIElement` metadata.
 

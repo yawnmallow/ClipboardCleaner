@@ -2,9 +2,9 @@
 
 ## Current distribution
 
-ClipboardCleaner is a [public repository](https://github.com/Ryukanchi/ClipboardCleaner) licensed under [MIT](../LICENSE). Published macOS apps are universal Release builds with **ad hoc signing, App Sandbox, and Hardened Runtime**. They are **not signed with Apple Developer ID and are not notarized**.
+ClipboardCleaner is a [public repository](https://github.com/yawnmallow/ClipboardCleaner) licensed under [MIT](../LICENSE). Published macOS apps are universal Release builds with **ad hoc signing, App Sandbox, and Hardened Runtime**. They are **not signed with Apple Developer ID and are not notarized**.
 
-The current release is [v1.0.1](https://github.com/Ryukanchi/ClipboardCleaner/releases/tag/v1.0.1), version **1.0.1 (2)**. Its [release notes](releases/v1.0.1.md) record the assets, checksum, and verification limits. The app was built from `7dc8e69`; annotated tag `v1.0.1` points to `b5ae53b`, which adds only the README download-link update.
+The current release is [v1.0.1](https://github.com/yawnmallow/ClipboardCleaner/releases/tag/v1.0.1), version **1.0.1 (2)**. Its [release notes](releases/v1.0.1.md) record the assets, checksum, and verification limits. The app was built from `7dc8e69`; annotated tag `v1.0.1` points to `b5ae53b`, which adds only the README download-link update.
 
 This procedure records the process used for the existing releases. For a future release, use a **new, approved version** and reviewed source. Do not repeat publication against an existing tag or release. **Never modify v1.0.0: its tag, release notes, and assets must remain unchanged.** Preserve other published tags and releases as well. Never force-push, move tags, use `git push --tags`, or replace existing assets.
 
@@ -98,7 +98,7 @@ git tag -a "v$cc_version" "$cc_commit" -m "Clipboard Cleaner $cc_version"
 git push origin "v$cc_version"
 gh release create "v$cc_version" \
   "$cc_root/assets/$cc_asset" "$cc_root/assets/$cc_asset.sha256" \
-  --repo Ryukanchi/ClipboardCleaner \
+  --repo yawnmallow/ClipboardCleaner \
   --title "Clipboard Cleaner $cc_version" \
   --notes-file "docs/releases/v$cc_version.md" --verify-tag --latest
 ```
@@ -110,7 +110,7 @@ The release includes the ZIP and checksum, an explicit **ad hoc signed / not not
 Use unauthenticated HTTPS downloads and a fresh directory:
 
 ```sh
-cc_url="https://github.com/Ryukanchi/ClipboardCleaner/releases/download/v$cc_version"
+cc_url="https://github.com/yawnmallow/ClipboardCleaner/releases/download/v$cc_version"
 test ! -e "$cc_root/public"
 mkdir "$cc_root/public"
 curl -fsSL "$cc_url/$cc_asset" -o "$cc_root/public/$cc_asset"
@@ -120,7 +120,7 @@ ditto -x -k "$cc_root/public/$cc_asset" "$cc_root/public/extracted"
 codesign --verify --deep --strict "$cc_root/public/extracted/ClipboardCleaner.app"
 diff -r "$cc_app" "$cc_root/public/extracted/ClipboardCleaner.app"
 cmp LICENSE "$cc_root/public/extracted/LICENSE"
-curl -fsSL https://raw.githubusercontent.com/Ryukanchi/ClipboardCleaner/main/README.md \
+curl -fsSL https://raw.githubusercontent.com/yawnmallow/ClipboardCleaner/main/README.md \
   -o "$cc_root/public/README.md"
 cmp README.md "$cc_root/public/README.md"
 ```
