@@ -103,6 +103,10 @@ jobs:
           cc_equal "Info.plist LSUIElement" \
             "$(/usr/libexec/PlistBuddy -c 'Print :LSUIElement' "$CC_APP/Contents/Info.plist")" "true"
 
+          for CC_LANG in en de; do
+            [[ -f "$CC_APP/Contents/Resources/$CC_LANG.lproj/Localizable.strings" ]] || cc_fail "$CC_LANG texts are missing"
+          done
+
           CC_ARCHS="$(lipo -archs "$CC_EXECUTABLE")"
           echo "Architectures: $CC_ARCHS"
           [[ " $CC_ARCHS " == *" arm64 "* ]] || cc_fail "arm64 slice is missing"
