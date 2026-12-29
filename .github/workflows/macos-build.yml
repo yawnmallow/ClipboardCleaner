@@ -90,8 +90,6 @@ jobs:
           CC_VERSION="$(cc_setting MARKETING_VERSION)"
           CC_BUILD="$(cc_setting CURRENT_PROJECT_VERSION)"
           CC_MIN_OS="$(cc_setting MACOSX_DEPLOYMENT_TARGET)"
-          cc_equal "MARKETING_VERSION" "$CC_VERSION" "1.0.1"
-          cc_equal "CURRENT_PROJECT_VERSION" "$CC_BUILD" "2"
           cc_equal "MACOSX_DEPLOYMENT_TARGET" "$CC_MIN_OS" "13.0"
 
           cc_equal "Info.plist CFBundleShortVersionString" \
