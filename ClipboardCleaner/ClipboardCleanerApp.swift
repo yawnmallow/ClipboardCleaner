@@ -53,18 +53,10 @@ private struct ClipboardControls: View {
         }
         .padding(16)
         .frame(width: 220)
-        .task(id: clearRequest) { @MainActor in
+        .task(id: clearRequest) {
             guard let request = clearRequest else { return }
-            do {
-                try await Task.sleep(nanoseconds: 800_000_000)
-            } catch {
-                return
-            }
-            guard !Task.isCancelled, clearRequest == request else { return }
-            clearRequest = nil
-        }
-        .onDisappear {
-            clearRequest = nil
+            try? await Task.sleep(for: .seconds(0.8))
+            if clearRequest == request { clearRequest = nil }
         }
     }
 }
