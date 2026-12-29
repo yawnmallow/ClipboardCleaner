@@ -22,8 +22,16 @@ private struct ClipboardControls: View {
             Button {
                 NSPasteboard.general.clearContents()
                 clearRequest = UUID()
+                NSAccessibility.post(
+                    element: NSApplication.shared,
+                    notification: .announcementRequested,
+                    userInfo: [
+                        .announcement: String(localized: "Cleared!"),
+                        .priority: NSAccessibilityPriorityLevel.high.rawValue
+                    ]
+                )
             } label: {
-                Text("Delete Clipboard")
+                Text("Clear Clipboard")
                     .opacity(cleared ? 0 : 1)
                     .overlay {
                         Label("Cleared!", systemImage: "checkmark")
@@ -33,31 +41,22 @@ private struct ClipboardControls: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .tint(cleared ? .green : nil)
+            .tint(cleared ? Color(red: 0, green: 0.5, blue: 0.2) : nil)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.12), value: cleared)
-            .accessibilityLabel(cleared ? "Cleared!" : "Delete Clipboard")
+            .accessibilityLabel("Clear Clipboard")
+            .keyboardShortcut(.defaultAction)
 
-            Button("Close App") {
+            Button("Quit") {
                 NSApplication.shared.terminate(nil)
             }
-            .buttonStyle(.plain)
-            .controlSize(.small)
-            .foregroundStyle(.secondary)
+            .keyboardShortcut("q")
         }
         .padding(16)
         .frame(width: 220)
-        .task(id: clearRequest) { @MainActor in
+        .task(id: clearRequest) {
             guard let request = clearRequest else { return }
-            do {
-                try await Task.sleep(nanoseconds: 800_000_000)
-            } catch {
-                return
-            }
-            guard !Task.isCancelled, clearRequest == request else { return }
-            clearRequest = nil
-        }
-        .onDisappear {
-            clearRequest = nil
+            try? await Task.sleep(for: .seconds(0.8))
+            if clearRequest == request { clearRequest = nil }
         }
     }
 }
