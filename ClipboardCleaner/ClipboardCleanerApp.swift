@@ -23,7 +23,7 @@ private struct ClipboardControls: View {
                 NSPasteboard.general.clearContents()
                 clearRequest = UUID()
             } label: {
-                Text("Delete Clipboard")
+                Text("Clear Clipboard")
                     .opacity(cleared ? 0 : 1)
                     .overlay {
                         Label("Cleared!", systemImage: "checkmark")
@@ -35,9 +35,9 @@ private struct ClipboardControls: View {
             .controlSize(.large)
             .tint(cleared ? .green : nil)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.12), value: cleared)
-            .accessibilityLabel(cleared ? "Cleared!" : "Delete Clipboard")
+            .accessibilityLabel(cleared ? "Cleared!" : "Clear Clipboard")
 
-            Button("Close App") {
+            Button("Quit") {
                 NSApplication.shared.terminate(nil)
             }
             .buttonStyle(.plain)
