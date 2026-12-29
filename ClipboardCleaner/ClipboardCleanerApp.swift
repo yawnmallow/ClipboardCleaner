@@ -41,7 +41,7 @@ private struct ClipboardControls: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .tint(cleared ? .green : nil)
+            .tint(cleared ? Color(red: 0, green: 0.5, blue: 0.2) : nil)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.12), value: cleared)
             .accessibilityLabel("Clear Clipboard")
             .keyboardShortcut(.defaultAction)
@@ -49,9 +49,6 @@ private struct ClipboardControls: View {
             Button("Quit") {
                 NSApplication.shared.terminate(nil)
             }
-            .buttonStyle(.plain)
-            .controlSize(.small)
-            .foregroundStyle(.secondary)
             .keyboardShortcut("q")
         }
         .padding(16)
