@@ -22,6 +22,14 @@ private struct ClipboardControls: View {
             Button {
                 NSPasteboard.general.clearContents()
                 clearRequest = UUID()
+                NSAccessibility.post(
+                    element: NSApplication.shared,
+                    notification: .announcementRequested,
+                    userInfo: [
+                        .announcement: String(localized: "Cleared!"),
+                        .priority: NSAccessibilityPriorityLevel.high.rawValue
+                    ]
+                )
             } label: {
                 Text("Clear Clipboard")
                     .opacity(cleared ? 0 : 1)
@@ -35,7 +43,7 @@ private struct ClipboardControls: View {
             .controlSize(.large)
             .tint(cleared ? .green : nil)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.12), value: cleared)
-            .accessibilityLabel(cleared ? "Cleared!" : "Clear Clipboard")
+            .accessibilityLabel("Clear Clipboard")
             .keyboardShortcut(.defaultAction)
 
             Button("Quit") {
